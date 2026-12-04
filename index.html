@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ranjith Menon — Senior Flutter &amp; Native iOS Developer</title>
+  <meta name="description"
+    content="Portfolio of Ranjith Menon, Senior Flutter &amp; Native iOS Developer. 3+ years shipping 10+ live apps on App Store &amp; Google Play with up to 60% faster performance and $100K+ MRR impact." />
+  <meta name="theme-color" id="meta-theme-color" content="#06070a" />
+
+  <!-- Instant System-Default Theme Init (prevents light/dark flash on load) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        var systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (systemLight ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f8fc' : '#06070a');
+      } catch (_) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ranjith Menon — Senior Flutter &amp; Native iOS Developer" />
+  <meta property="og:description"
+    content="10+ live apps across iOS &amp; Android · Up to 60% faster performance · $100K+ MRR product impact." />
+
+  <!-- Fonts with graceful Apple/System fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Subtle non-blocking ambient cursor aura & background layers -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb--cyan"></div>
+    <div class="ambient-orb ambient-orb--blue"></div>
+    <div class="ambient-orb ambient-orb--ember"></div>
+  </div>
+  <!-- Custom spring-physics cursor (circle within a round, non-blocking) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       A. STICKY GLASSMORPHIC NAVIGATION BAR
+  ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#stack" class="nav-link" data-nav="stack">Stack</a>
+          <a href="#impact" class="nav-link" data-nav="impact">Impact</a>
+          <a href="#work" class="nav-link" data-nav="work">Work</a>
+          <a href="#expertise" class="nav-link" data-nav="expertise">Expertise</a>
+          <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <!-- Uniform 20x20 social icons hydrated from SOCIAL_LINKS -->
+        <div class="header-socials" id="header-socials" aria-label="Social Links"></div>
+
+        <!-- Dark / Light Mode Toggle (defaults to system preference) -->
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Switch color theme"
+          title="Toggle light and dark theme">
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.6" />
+            <path
+              d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M15.8 12.6A6.4 6.4 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm header-cta magnetic">
+          <span>Let&rsquo;s Talk</span>
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div class="mobile-nav" id="mobile-nav-drawer" hidden>
+      <div class="container mobile-nav-inner">
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+          <a href="#stack" class="mobile-nav-link">Stack</a>
+          <a href="#impact" class="mobile-nav-link">Impact</a>
+          <a href="#work" class="mobile-nav-link">Work</a>
+          <a href="#expertise" class="mobile-nav-link">Expertise</a>
+          <a href="#contact" class="mobile-nav-link">Contact</a>
+        </nav>
+        <div class="mobile-nav-footer">
+          <div class="mobile-nav-socials" id="mobile-nav-socials"></div>
+          <a href="#contact" class="btn btn-primary btn-full mobile-cta">Hire Me / Let&rsquo;s Talk</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         B. ASYMMETRIC HERO SECTION
+    ====================================================================== -->
+    <section class="hero section" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <!-- Left Content Column -->
+        <div class="hero-content">
+          <div class="availability-pill reveal-hero">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-availability">Available for Mobile Projects &amp; Consulting</span>
+          </div>
+
+          <h1 class="hero-title reveal-hero" id="hero-title">
+            Engineering high-trust
+            <span class="gradient-text">Flutter &amp; Native iOS</span>
+            apps built to scale.
+          </h1>
+
+          <p class="hero-subtitle reveal-hero">
+            I&rsquo;m <strong>Ranjith Menon</strong>, a Mobile Application Developer with
+            <strong>3+ years</strong> shipping <strong>10+ live apps</strong> across Apple App Store &amp; Google Play.
+            From fintech, e-commerce, real-time school-bus tracking and fleet management to hardware-integrated POS
+            systems,
+            I help optimize slow apps and migrate to latest SDKs and have built architectures supporting <strong>$100K+
+              MRR</strong> products.
+          </p>
+
+          <div class="hero-ctas reveal-hero">
+            <a href="#work" class="btn btn-primary btn-lg magnetic">
+              <span>View Shipped Apps</span>
+              <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6"
+                  stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-glass btn-lg magnetic">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-social-row reveal-hero">
+            <div class="hero-socials" id="hero-socials" aria-label="Developer profiles"></div>
+            <span class="hero-meta-divider" aria-hidden="true"></span>
+            <div class="hero-quick-meta">
+              <span class="mono-tag">iOS · Android · Desktop · POS</span>
+              <span class="meta-caption">Production-grade mobile engineering</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Portrait & Floating Metric/Tech Showcase -->
+        <div class="hero-visual reveal-hero">
+          <div class="portrait-stage">
+            <div class="portrait-glow" aria-hidden="true"></div>
+
+            <!-- Bento Glass Portrait Card -->
+            <div class="portrait-card spotlight-card">
+              <div class="portrait-media" id="portrait-container">
+                <img id="developer-portrait" src="./assets/ranjith.jpg"
+                  alt="Portrait of Ranjith Menon, Senior Flutter and Native iOS Developer" class="portrait-img"
+                  decoding="async" fetchpriority="high" />
+                <div class="portrait-fallback" aria-hidden="true">
+                  <span>RM</span>
+                </div>
+                <div class="portrait-vignette" aria-hidden="true"></div>
+              </div>
+
+              <!-- Bottom Overlay Identity Bar -->
+              <div class="portrait-caption">
+                <div class="portrait-caption-left">
+                  <span class="portrait-name">Ranjith Menon</span>
+                  <span class="portrait-role-text">Flutter &amp; Native iOS Developer</span>
+                </div>
+                <div class="portrait-stores" aria-label="Shipping on Apple App Store and Google Play">
+                  <span class="logo-frame logo-frame--20" title="Apple App Store">
+                    <img src="./assets/logos/app-store.svg" alt="Apple App Store" style="--logo-scale: 0.88" />
+                  </span>
+                  <span class="logo-frame logo-frame--20" title="Google Play Store">
+                    <img src="./assets/logos/google-play.svg" alt="Google Play Store" style="--logo-scale: 0.92" />
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Metric Pills (3 key proof points) -->
+            <div class="float-metric float-metric--apps" aria-label="10 plus Apps Live">
+              <span class="float-metric-value">10+</span>
+              <span class="float-metric-label">Apps Live</span>
+            </div>
+
+            <div class="float-metric float-metric--speed" aria-label="Up to 60 percent faster performance">
+              <span class="float-metric-dot" aria-hidden="true"></span>
+              <div class="float-metric-copy">
+                <span class="float-metric-value">Up to 60%</span>
+                <span class="float-metric-label">Faster Render &amp; Load</span>
+              </div>
+            </div>
+
+            <div class="float-metric float-metric--mrr" aria-label="100K plus MRR Impact">
+              <span class="float-metric-value">$100K+</span>
+              <span class="float-metric-label">MRR Impact</span>
+            </div>
+
+            <!-- Floating / Orbiting Equal-Size Tech Badges (Flutter, Dart, Swift, Kotlin) -->
+            <div class="hero-orbit-badges" id="hero-orbit-badges" aria-label="Core mobile technologies"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         C. COMPACT CLASSIFIED TECH STACK SHOWCASE
+    ====================================================================== -->
+    <section class="section stack-section" id="stack" aria-labelledby="stack-heading">
+      <div class="container">
+        <div class="stack-header-compact reveal">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Core Stack</span>
+          </div>
+          <h2 class="section-title section-title--compact" id="stack-heading">
+            Tools behind every release.
+          </h2>
+        </div>
+
+        <!-- Compact 4-Group Bento Matrix (hydrated from data/profile.js, no counts) -->
+        <div class="bento-card spotlight-card stack-dock reveal" id="stack-groups-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         D. KEY IMPACT & METRICS STRIP (BENTO CARDS)
+    ====================================================================== -->
+    <section class="section impact-section" id="impact" aria-labelledby="impact-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Measured Business &amp; Engineering Impact</span>
+          </div>
+          <div class="section-header-split">
+            <h2 class="section-title" id="impact-heading">
+              Performance metrics that directly move revenue.
+            </h2>
+            <p class="section-desc">
+              Clean mobile architecture isn&rsquo;t academic—faster load times, smoother frames, and
+              modernized codebases translate directly into higher store ratings and recurring revenue.
+            </p>
+          </div>
+        </div>
+
+        <div class="impact-bento">
+          <!-- Card 1: 10+ Apps Shipped -->
+          <article class="bento-card spotlight-card impact-card impact-card--wide reveal">
+            <div class="impact-card-top">
+              <span class="impact-tag">Dual-Store Delivery</span>
+              <div class="impact-icon-pair" aria-hidden="true">
+                <span class="logo-frame logo-frame--24">
+                  <img src="./assets/logos/app-store.svg" alt="" style="--logo-scale: 0.88" />
+                </span>
+                <span class="logo-frame logo-frame--24">
+                  <img src="./assets/logos/google-play.svg" alt="" style="--logo-scale: 0.92" />
+                </span>
+              </div>
+            </div>
+            <div class="impact-stat">
+              <span class="stat-number" data-count-target="10" data-count-suffix="+">10+</span>
+              <span class="stat-label">Live Apps Shipped</span>
+            </div>
+            <p class="impact-copy">
+              End-to-end delivery across Apple App Store and Google Play Store—from architecture and
+              compliance reviews to staged rollouts and zero-downtime hotfixes across Banking, School
+              Tracking, POS, and E-Commerce.
+            </p>
+            <div class="impact-pills">
+              <span>Banking &amp; Fintech</span>
+              <span>Location &amp; Fleet</span>
+              <span>POS Software</span>
+              <span>E-Commerce</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Up to 60% Faster Performance -->
+          <article class="bento-card spotlight-card impact-card reveal">
+            <div class="impact-card-top">
+              <span class="impact-tag impact-tag--cyan">Runtime Optimization</span>
+            </div>
+            <div class="impact-stat">
+              <span class="stat-number gradient-text" data-count-prefix="Up to " data-count-target="60"
+                data-count-suffix="%">Up to 60%</span>
+              <span class="stat-label">Faster App Performance</span>
+            </div>
+            <p class="impact-copy">
+              Cold-start startup optimization, Impeller/Skia frame tuning, isolate offloading, and
+              memory-leak elimination for butter-smooth scrolling on low-end and flagship devices.
+            </p>
+            <div class="perf-bars" aria-hidden="true">
+              <div class="perf-bar-row">
+                <span>Before</span>
+                <div class="perf-track">
+                  <div class="perf-fill perf-fill--before"></div>
+                </div>
+                <span class="perf-val">3.2s</span>
+              </div>
+              <div class="perf-bar-row">
+                <span>Optimized</span>
+                <div class="perf-track">
+                  <div class="perf-fill perf-fill--after"></div>
+                </div>
+                <span class="perf-val perf-val--good">1.2s</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: $100K+ MRR Growth Support -->
+          <article class="bento-card spotlight-card impact-card reveal">
+            <div class="impact-card-top">
+              <span class="impact-tag impact-tag--emerald">Revenue Scale</span>
+              <span class="mono-badge">Production Scale</span>
+            </div>
+            <div class="impact-stat">
+              <span class="stat-number" data-count-prefix="$" data-count-target="100"
+                data-count-suffix="K+">$100K+</span>
+              <span class="stat-label">MRR Growth Support</span>
+            </div>
+            <p class="impact-copy">
+              Engineered resilient checkout pipelines, subscription flows, and crash-free core features
+              helping client mobile products scale past $100K+ in monthly recurring revenue.
+            </p>
+            <svg class="mrr-sparkline" viewBox="0 0 240 54" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="mrrGrad" x1="0" y1="0" x2="0" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M2 46 C 35 44, 52 38, 82 32 C 118 25, 145 27, 178 16 C 204 8, 222 6, 238 4 L 238 54 L 2 54 Z"
+                fill="url(#mrrGrad)" />
+              <path d="M2 46 C 35 44, 52 38, 82 32 C 118 25, 145 27, 178 16 C 204 8, 222 6, 238 4" stroke="#10b981"
+                stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="236" cy="5" r="3.5" fill="#34d399" />
+            </svg>
+          </article>
+
+          <!-- Card 4: Legacy App Modernization -->
+          <article class="bento-card spotlight-card impact-card impact-card--wide reveal">
+            <div class="impact-card-top">
+              <span class="impact-tag impact-tag--ember">Codebase Rescue</span>
+              <div class="impact-icon-pair" aria-hidden="true">
+                <span class="logo-frame logo-frame--24">
+                  <img src="./assets/logos/flutter.svg" alt="" style="--logo-scale: 0.94" />
+                </span>
+                <span class="logo-frame logo-frame--24">
+                  <img src="./assets/logos/dart.svg" alt="" style="--logo-scale: 0.94" />
+                </span>
+                <span class="logo-frame logo-frame--24">
+                  <img src="./assets/logos/swift.svg" alt="" style="--logo-scale: 0.88" />
+                </span>
+                <span class="logo-frame logo-frame--24">
+                  <img src="./assets/logos/kotlin.svg" alt="" style="--logo-scale: 0.84" />
+                </span>
+              </div>
+            </div>
+            <div class="impact-stat">
+              <span class="stat-number">Legacy &rarr; 2026</span>
+              <span class="stat-label">Modernization &amp; SDK Upgrades</span>
+            </div>
+            <p class="impact-copy">
+              Rescuing fragile, outdated mobile apps—migrating to sound Dart null-safety, latest Flutter
+              &amp; Impeller builds, modern Swift concurrency, Kotlin Coroutines, and current iOS/Android
+              store SDK mandates without disrupting active users.
+            </p>
+            <div class="upgrade-pipeline" aria-hidden="true">
+              <span class="pipe-node">Legacy SDK</span>
+              <span class="pipe-arrow">&rarr;</span>
+              <span class="pipe-node">Null-Safe &amp; Modular</span>
+              <span class="pipe-arrow">&rarr;</span>
+              <span class="pipe-node pipe-node--active">Store-Ready 2026</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         E. FEATURED PROJECTS SHOWCASE (POWERED BY data/projects.js)
+    ====================================================================== -->
+    <section class="section work-section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Selected Shipped Work</span>
+          </div>
+          <div class="section-header-split">
+            <h2 class="section-title" id="work-heading">
+              Production apps engineered for real-world scale.
+            </h2>
+            <p class="section-desc">
+              Explore live case studies by domain. Click any project to inspect the problem,
+              mobile architecture, performance metrics, and store links.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills (hydrated dynamically from PROJECT_CATEGORIES) -->
+        <div class="project-filters reveal" id="project-filters" role="tablist"
+          aria-label="Filter projects by category"></div>
+
+        <!-- Dynamic Project Cards Grid (hydrated directly from PROJECTS in data/projects.js) -->
+        <div class="projects-grid" id="projects-grid" aria-live="polite"></div>
+
+        <!-- Upfront Expand / Collapse Action ("Show all projects") -->
+        <div class="projects-more-wrap" id="projects-more-wrap" hidden></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         F. DOMAIN EXPERTISE & SERVICES
+    ====================================================================== -->
+    <section class="section expertise-section" id="expertise" aria-labelledby="expertise-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Domain Expertise &amp; Services</span>
+          </div>
+          <div class="section-header-split">
+            <h2 class="section-title" id="expertise-heading">
+              How I help teams ship faster and smarter.
+            </h2>
+            <p class="section-desc">
+              Whether launching a greenfield flagship product, bridging physical POS hardware, or
+              rescuing an aging mobile codebase, I own delivery from architecture to store approval.
+            </p>
+          </div>
+        </div>
+
+        <div class="expertise-grid">
+          <!-- 1. Cross-Platform Flutter Apps -->
+          <article class="bento-card spotlight-card service-card reveal">
+            <div class="service-header">
+              <span class="service-index">01</span>
+              <div class="service-logos" aria-label="Flutter, Dart, Firebase, Supabase">
+                <span class="logo-frame logo-frame--24" title="Flutter">
+                  <img src="./assets/logos/flutter.svg" alt="Flutter" style="--logo-scale: 0.94" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Dart">
+                  <img src="./assets/logos/dart.svg" alt="Dart" style="--logo-scale: 0.94" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Firebase">
+                  <img src="./assets/logos/firebase.svg" alt="Firebase" style="--logo-scale: 1.0" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Supabase">
+                  <img src="./assets/logos/supabase.svg" alt="Supabase" style="--logo-scale: 0.96" />
+                </span>
+              </div>
+            </div>
+            <h3 class="service-title">Cross-Platform Flutter Apps</h3>
+            <p class="service-desc">
+              Pixel-perfect iOS &amp; Android experiences engineered from a unified, maintainable
+              Flutter codebase backed by real-time Firebase or Postgres-powered Supabase infrastructure.
+            </p>
+            <ul class="service-list">
+              <li>Clean Architecture, BLoC / Riverpod &amp; modular feature packages</li>
+              <li>Real-time sync, push notifications &amp; offline caching</li>
+              <li>End-to-end App Store &amp; Play Store CI/CD release pipelines</li>
+            </ul>
+          </article>
+
+          <!-- 2. Native iOS & Android Development -->
+          <article class="bento-card spotlight-card service-card reveal">
+            <div class="service-header">
+              <span class="service-index">02</span>
+              <div class="service-logos" aria-label="Swift, iOS, Kotlin, Android, Xcode, Android Studio">
+                <span class="logo-frame logo-frame--24" title="Swift">
+                  <img src="./assets/logos/swift.svg" alt="Swift" style="--logo-scale: 0.88" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="iOS">
+                  <img src="./assets/logos/ios.svg" alt="iOS" class="logo-invert-dark" style="--logo-scale: 1.12" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Kotlin">
+                  <img src="./assets/logos/kotlin.svg" alt="Kotlin" style="--logo-scale: 0.84" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Android">
+                  <img src="./assets/logos/android.svg" alt="Android" style="--logo-scale: 1.08" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Xcode">
+                  <img src="./assets/logos/Xcode.svg" alt="Xcode" style="--logo-scale: 1.04" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Android Studio">
+                  <img src="./assets/logos/android-Studio.svg" alt="Android Studio" style="--logo-scale: 1.02" />
+                </span>
+              </div>
+            </div>
+            <h3 class="service-title">Native iOS &amp; Android Development</h3>
+            <p class="service-desc">
+              Swift, Kotlin, Xcode, and Android Studio engineering with deep OS-level integration—from
+              standalone native apps to high-throughput custom Flutter MethodChannel plugins.
+            </p>
+            <ul class="service-list">
+              <li>SwiftUI, UIKit, CoreLocation, PushKit &amp; Keychain security</li>
+              <li>Kotlin Coroutines, Foreground Services &amp; Jetpack APIs</li>
+              <li>Native SDK wrapping &amp; platform-specific UI polish</li>
+            </ul>
+          </article>
+
+          <!-- 3. Hardware & POS Integrations -->
+          <article class="bento-card spotlight-card service-card reveal">
+            <div class="service-header">
+              <span class="service-index">03</span>
+              <div class="service-logos" aria-label="POS Hardware, Android, iOS, Flutter">
+                <span class="service-hardware-glyph" title="POS &amp; Hardware Peripherals" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <rect x="4" y="3" width="16" height="10" rx="2" />
+                    <path d="M8 13v7l2-1.5L12 20l2-1.5L16 20v-7" />
+                    <path d="M8 7h8" />
+                  </svg>
+                </span>
+                <span class="logo-frame logo-frame--24" title="Android">
+                  <img src="./assets/logos/android.svg" alt="Android" style="--logo-scale: 1.08" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="iOS">
+                  <img src="./assets/logos/ios.svg" alt="iOS" class="logo-invert-dark" style="--logo-scale: 1.12" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Flutter">
+                  <img src="./assets/logos/flutter.svg" alt="Flutter" style="--logo-scale: 0.94" />
+                </span>
+              </div>
+            </div>
+            <h3 class="service-title">Hardware &amp; POS Integrations</h3>
+            <p class="service-desc">
+              Battle-tested retail and enterprise POS mobile systems built to communicate reliably with
+              physical counter peripherals and keep operating even when Wi-Fi drops.
+            </p>
+            <ul class="service-list">
+              <li>Thermal ESC/POS Bluetooth, USB &amp; LAN receipt printers</li>
+              <li>Hardware barcode scanners &amp; EMV/NFC payment terminals</li>
+              <li>Offline-first local queues with deterministic conflict sync</li>
+            </ul>
+          </article>
+
+          <!-- 4. App Rescue & Modernization -->
+          <article class="bento-card spotlight-card service-card reveal">
+            <div class="service-header">
+              <span class="service-index">04</span>
+              <div class="service-logos" aria-label="Flutter, Swift, Kotlin, Google Antigravity">
+                <span class="logo-frame logo-frame--24" title="Flutter">
+                  <img src="./assets/logos/flutter.svg" alt="Flutter" style="--logo-scale: 0.94" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Swift">
+                  <img src="./assets/logos/swift.svg" alt="Swift" style="--logo-scale: 0.88" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Kotlin">
+                  <img src="./assets/logos/kotlin.svg" alt="Kotlin" style="--logo-scale: 0.84" />
+                </span>
+                <span class="logo-frame logo-frame--24" title="Google Antigravity">
+                  <img src="./assets/logos/google-antigravity.svg" alt="Google Antigravity"
+                    style="--logo-scale: 0.98" />
+                </span>
+              </div>
+            </div>
+            <h3 class="service-title">App Rescue &amp; Modernization</h3>
+            <p class="service-desc">
+              Turn sluggish, crash-prone legacy mobile apps into fast, compliant 2026 releases—upgrading
+              SDKs, adopting null-safety, and cutting load/render times by up to 60%.
+            </p>
+            <ul class="service-list">
+              <li>Legacy Flutter/Dart, Swift &amp; Kotlin SDK version migrations</li>
+              <li>Frame-drop profiling, memory leak fixes &amp; startup tuning</li>
+              <li>AI-assisted test coverage &amp; store compliance remediation</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         G. CONTACT SECTION (DIRECT CHANNELS — NO FORM)
+    ====================================================================== -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="bento-card spotlight-card contact-hub reveal">
+          <!-- Left Conversion Copy -->
+          <div class="contact-info">
+            <div class="section-eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Start a Conversation</span>
+            </div>
+            <h2 class="contact-title" id="contact-heading">
+              Let&rsquo;s build something fast, reliable, and store-ready.
+            </h2>
+            <p class="contact-copy">
+              Need a Flutter &amp; native iOS engineer to lead a new product, integrate POS
+              hardware, or accelerate an existing app? Reach out directly via email or connect on
+              your preferred platform.
+            </p>
+            <div class="response-indicator">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="contact-response-time">Typically responds within 24 hours</span>
+            </div>
+          </div>
+
+          <!-- Right Direct Email & Social Profile Cards -->
+          <div class="contact-channels">
+            <!-- Direct Email Copy-to-Clipboard Card -->
+            <div class="email-copy-card">
+              <div class="email-copy-meta">
+                <span class="email-copy-label">Direct Email</span>
+                <a href="mailto:ranjithmenondec@gmail.com" class="email-address" id="contact-email-link">
+                  ranjithmenondec@gmail.com
+                </a>
+              </div>
+              <div class="email-copy-actions">
+                <button type="button" class="btn btn-glass btn-sm copy-email-btn" id="copy-email-btn">
+                  <svg class="copy-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.6" />
+                    <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" stroke="currentColor"
+                      stroke-width="1.6" />
+                  </svg>
+                  <span id="copy-email-label">Copy</span>
+                </button>
+                <a href="mailto:ranjithmenondec@gmail.com" class="btn btn-primary btn-sm magnetic"
+                  id="email-direct-btn">
+                  <span>Email Me</span>
+                  <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.6"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Prominent Social Profile Cards (uniform 24x24 icons) -->
+            <div class="contact-social-cards" id="contact-socials" aria-label="Social profile links"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-monogram brand-monogram--sm" aria-hidden="true">RM</span>
+        <span class="footer-copy">
+          &copy; <span id="footer-year">2026</span> Ranjith Menon. Built for mobile precision.
+        </span>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#stack">Stack</a>
+        <a href="#impact">Impact</a>
+        <a href="#work">Work</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Uniform 20x20 social icons synchronized from SOCIAL_LINKS -->
+      <div class="footer-socials" id="footer-socials" aria-label="Footer Social Links"></div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       CASE STUDY SLIDE-OVER DRAWER / MODAL
+  ====================================================================== -->
+  <div class="drawer-backdrop" id="case-study-backdrop" aria-hidden="true" hidden>
+    <div class="case-study-drawer" id="case-study-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title"
+      tabindex="-1">
+      <div class="drawer-header">
+        <div class="drawer-header-meta">
+          <span class="drawer-category" id="drawer-category">Category</span>
+          <span class="drawer-platform" id="drawer-platform">iOS &amp; Android</span>
+        </div>
+        <button type="button" class="drawer-close-btn" id="drawer-close-btn" aria-label="Close case study drawer">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification Container -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <!-- Optional GSAP + ScrollTrigger (falls back gracefully to native IntersectionObserver if offline) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Portfolio Data & Application Logic (works seamlessly via file:// and any static host) -->
+  <script defer src="./data/profile.js"></script>
+  <script defer src="./data/projects.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+
+</html>
