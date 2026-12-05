@@ -159,7 +159,7 @@ const PROJECTS = [
     category: 'Sports & Entertainment',
     platform: 'iOS & Android',
     impactMetric: 'Real-Time Race Updates · Seamless Event Ticketing',
-    year: '2025',
+    year: '2023',
     role: 'Mobile Engineer',
     websiteUrl: 'https://qrc.qa/',
     description:
@@ -196,7 +196,7 @@ const PROJECTS = [
     category: 'POS & Retail',
     platform: 'iOS, Android & POS Terminal',
     impactMetric: 'Cashless Smart-Card Tap · Multi-Canteen Sync',
-    year: '2025',
+    year: '2024',
     role: 'Mobile & POS Engineer',
     websiteUrl: 'https://qaptive.co.in/qafe',
     description:
@@ -233,7 +233,7 @@ const PROJECTS = [
     category: 'Location & Fleet',
     platform: 'iOS & Android',
     impactMetric: 'Real-Time Fleet ETAs · Advance Seat & Amenity Booking',
-    year: '2025',
+    year: '2024',
     role: 'Mobile Engineer',
     websiteUrl: 'https://loqqatride.com/',
     description:
@@ -270,7 +270,7 @@ const PROJECTS = [
     category: 'Fintech & Banking',
     platform: 'iOS & Android',
     impactMetric: 'Instant / T+1 / T+2 Settlements · Automated GST Invoices',
-    year: '2026',
+    year: '2025',
     role: 'Mobile Engineer',
     websiteUrl: 'https://kaaspay.in/',
     description:
